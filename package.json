@@ -1,12 +1,23 @@
 {
-  "name": "task-board",
+  "name": "ekosight_task",
   "version": "1.0.0",
-  "description": "Task Board Application",
+  "description": "- [Node.js](https://nodejs.org/) (v16+ recommended)\r - [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)\r - [MongoDB](https://www.mongodb.com/) (run locally or use a cloud instance like MongoDB Atlas)",
+  "main": "index.js",
   "scripts": {
-  "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
-  "start": "npm run start --prefix backend"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+    "start": "npm run start --prefix backend"
   },
-  "dependencies": {
-    "lucide-react": "^0.554.0"
-  }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/disharun/trello.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/disharun/trello/issues"
+  },
+  "homepage": "https://github.com/disharun/trello#readme"
 }
