@@ -54,27 +54,31 @@ const Boards = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
-        <div className="text-lg text-white drop-shadow-[0_0_10px_rgba(255,215,0,0.5)]">Loading boards...</div>
+      <div className="min-h-screen flex items-center justify-center bg-[#0a0a0f]">
+        <div className="text-lg text-white">Loading boards...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black relative">
-      <nav className="bg-black/80 backdrop-blur-xl border-b border-yellow-500/30 shadow-[0_0_20px_rgba(255,215,0,0.2)]">
+    <div className="min-h-screen bg-[#0a0a0f] relative">
+      <nav className="glass-effect border-b border-purple-500/20 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center">
-            <div className="flex items-center gap-3">
-             
-              <h1 className="text-xl font-bold text-yellow-400 drop-shadow-[0_0_10px_rgba(255,215,0,0.5)]">Task Board</h1>
+            <div className="flex items-center gap-4">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+              </div>
+              <h1 className="text-2xl font-bold text-gradient">TaskFlow</h1>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="text-sm text-white/80">Hello, <span className="text-yellow-400 font-semibold">{user?.name}</span></span>
-              <div className="h-8 w-px bg-yellow-500/20"></div>
+            <div className="flex items-center gap-4">
+              <span className="text-sm text-white/80">Hi, <span className="text-purple-400 font-semibold">{user?.name}</span></span>
+              <div className="h-6 w-px bg-purple-500/20"></div>
               <button
                 onClick={logout}
-                className="text-sm text-yellow-400/80 hover:text-yellow-300 hover:bg-yellow-500/10 px-3 py-1.5 rounded-lg transition-all duration-200"
+                className="text-sm text-white/70 hover:text-white hover:bg-white/5 px-4 py-2 rounded-lg transition-all duration-200"
               >
                 Logout
               </button>
@@ -83,35 +87,38 @@ const Boards = () => {
         </div>
       </nav>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="flex justify-between items-center mb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex justify-between items-center mb-12">
           <div>
-            <h2 className="text-3xl font-bold text-white drop-shadow-[0_0_10px_rgba(255,215,0,0.5)] mb-3 leading-tight">
-              My Boards
+            <h2 className="text-4xl font-bold text-gradient mb-2">
+              My Workspaces
             </h2>
-            <p className="text-white/60 text-sm leading-relaxed">Manage your task boards and projects</p>
+            <p className="text-white/60 text-sm">Manage projects, track progress, and collaborate with your team</p>
           </div>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="bg-yellow-500 text-black px-6 py-3.5 rounded-xl hover:bg-yellow-400 hover:shadow-[0_0_25px_rgba(255,215,0,0.6)] transition-all duration-200 font-bold text-sm flex items-center gap-2 leading-normal"
+            className="btn-primary px-6 py-3 rounded-xl flex items-center gap-2 text-base shadow-lg hover-lift"
           >
-            <span className="text-lg font-bold">+</span>
-            <span>Create Board</span>
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            </svg>
+            <span>New Board</span>
           </button>
         </div>
 
         {boards.length === 0 ? (
-          <div className="text-center py-20">
-            <div className="mb-6 text-6xl">📋</div>
-            <h3 className="text-2xl font-bold text-white mb-3 drop-shadow-[0_0_10px_rgba(255,215,0,0.5)]">
+          <div className="text-center py-24">
+            <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 mb-8 border border-purple-500/30">
+              <svg className="w-12 h-12 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+            </div>
+            <h3 className="text-3xl font-bold text-white mb-4">
               No boards yet
             </h3>
-            <p className="text-white/60 mb-6 max-w-md mx-auto">
-              Get started by creating your first board to organize your tasks and projects
-            </p>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="bg-yellow-500 text-black px-6 py-3 rounded-lg hover:bg-yellow-400 hover:shadow-[0_0_25px_rgba(255,215,0,0.8)] transition-all duration-300 font-bold"
+              className="btn-primary px-8 py-4 rounded-xl text-base shadow-lg hover-lift"
             >
               Create Your First Board
             </button>
@@ -122,28 +129,40 @@ const Boards = () => {
               <div
                 key={board._id}
                 onClick={() => navigate(`/boards/${board._id}`)}
-                className="from-black/70 to-black/50 backdrop-blur-xl border border-yellow-500/30 rounded-2xl shadow-[0_0_25px_rgba(255,215,0,0.15)] p-6 cursor-pointer hover:border-yellow-500/70 hover:shadow-[0_0_35px_rgba(255,215,0,0.3)] hover:scale-[1.02] transition-all duration-200 group"
+                className="card-modern rounded-2xl p-6 cursor-pointer hover-lift group"
               >
-                <div className="mb-5">
-                  <h3 className="text-xl font-bold text-white mb-0 group-hover:text-yellow-200 transition-colors leading-tight">
+                <div className="mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-purple-300 transition-colors">
                     {board.name}
                   </h3>
                 </div>
-                <div className="flex items-center gap-4 text-sm mb-5">
-                  <div className="flex items-center gap-1.5 text-yellow-400/80">
-                    
-                    <span className="font-semibold leading-normal">{board.lists?.length || 0}</span>
-                    <span className="text-white/60 leading-normal">lists</span>
+                <div className="flex items-center gap-6 text-sm mb-6">
+                  <div className="flex items-center gap-2 text-purple-400">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <span className="font-semibold">{board.lists?.length || 0}</span>
+                    <span className="text-white/60">lists</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-yellow-400/80">
-                   
-                    <span className="font-semibold leading-normal">{board.cards?.length || 0}</span>
-                    <span className="text-white/60 leading-normal">cards</span>
+                  <div className="flex items-center gap-2 text-blue-400">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    <span className="font-semibold">{board.cards?.length || 0}</span>
+                    <span className="text-white/60">cards</span>
                   </div>
                 </div>
-                <div className="pt-4 border-t border-yellow-500/20">
-                  <span className="text-xs text-yellow-400/60 group-hover:text-yellow-300 transition-colors leading-relaxed">
-                    Click to open →
+                <div className="pt-4 border-t border-purple-500/20">
+                  <span className="text-xs text-purple-400/70 group-hover:text-purple-300 transition-colors flex items-center gap-2">
+                    Open board
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
                   </span>
                 </div>
               </div>
@@ -153,19 +172,19 @@ const Boards = () => {
       </div>
 
       {showCreateModal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 p-4">
-          <div className="bg-black/90 backdrop-blur-xl border border-yellow-500/40 rounded-2xl p-8 w-full max-w-md shadow-[0_0_50px_rgba(255,215,0,0.4)]">
-            <h3 className="text-xl font-bold mb-3 text-white leading-tight">Create New Board</h3>
-            <p className="text-white/50 text-sm mb-7 leading-relaxed">Give your board a name to get started</p>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-50 p-4">
+          <div className="glass-effect-strong rounded-3xl p-8 w-full max-w-md shadow-2xl border border-purple-500/30">
+            <h3 className="text-2xl font-bold text-white mb-2">Create New Board</h3>
+            <p className="text-white/50 text-sm mb-8">Give your board a name to get started</p>
             <form onSubmit={handleCreateBoard} className="space-y-6">
               <div>
-                <label className="block text-sm font-semibold text-white/90 mb-2.5 leading-normal">Board name</label>
+                <label className="block text-sm font-semibold text-white/90 mb-2">Board name</label>
                 <input
                   type="text"
                   value={boardName}
                   onChange={(e) => setBoardName(e.target.value)}
-                  placeholder="Enter board name"
-                  className="w-full px-4 py-3.5 border border-yellow-500/40 bg-black/50 text-white placeholder-yellow-500/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-500/50 focus:border-yellow-500 transition-all duration-200 text-base leading-normal"
+                  placeholder="My Awesome Board"
+                  className="input-modern w-full rounded-xl"
                   autoFocus
                 />
               </div>
@@ -176,14 +195,14 @@ const Boards = () => {
                     setShowCreateModal(false);
                     setBoardName('');
                   }}
-                  className="px-5 py-2.5 text-white bg-black/50 border border-white/10 rounded-xl hover:bg-black/70 transition-all duration-200 font-medium text-sm leading-normal"
+                  className="px-5 py-2.5 text-white bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all duration-200 font-medium text-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating || !boardName.trim()}
-                  className="px-5 py-2.5 bg-yellow-500 text-black rounded-xl hover:bg-yellow-400 hover:shadow-[0_0_20px_rgba(255,215,0,0.6)] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 font-bold text-sm leading-normal"
+                  className="btn-primary px-5 py-2.5 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                 >
                   {creating ? 'Creating...' : 'Create Board'}
                 </button>
@@ -197,4 +216,3 @@ const Boards = () => {
 };
 
 export default Boards;
-

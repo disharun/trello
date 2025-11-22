@@ -25,7 +25,6 @@ const Login = () => {
       setShowSuccessLoader(true);
       toast.success("Login successful!", "Welcome back");
 
-
       setTimeout(() => {
         setShowSuccessLoader(false);
         navigate("/boards");
@@ -41,34 +40,36 @@ const Login = () => {
   return (
     <>
       {showSuccessLoader && <Loader message="Signing you in..." />}
-      <div className="min-h-screen flex items-center justify-center px-4 bg-black relative overflow-hidden">
+      <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float"></div>
+          <div className="w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }}></div>
+        </div>
 
-        <div className="absolute inset-0  from-yellow-600/10 via-black to-yellow-800/10"></div>
-
-
-        <div className="relative z-10 w-full max-w-lg">
-          <div className="bg-black/80 p-10 sm:p-12 rounded-2xl border border-yellow-500/30 backdrop-blur-xl shadow-[0_0_75px_rgba(255,215,0,0.55)] space-y-8">
-
-
-            <div className="text-center space-y-2">
-
-              <h2 className="text-3xl font-extrabold text-white drop-shadow-[0_0_8px_rgba(255,215,0,0.3)]">
-                Welcome Back to Task Board
+        <div className="relative z-10 w-full max-w-md">
+          <div className="glass-effect-strong rounded-3xl p-10 shadow-2xl">
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500 to-blue-500 mb-6 shadow-lg">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={3}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h2 className="text-4xl font-bold text-gradient mb-2">
+                Welcome Back
               </h2>
-              <p className="text-white/60 text-sm">Sign in to continue</p>
+              <p className="text-white/60 text-sm">Access your boards and collaborate with your team</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
-                <div className="bg-red-900/40 border border-red-500 text-white px-4 py-3 rounded-lg shadow-[0_0_12px_rgba(239,68,68,0.35)] text-sm">
+                <div className="bg-red-500/10 border border-red-500/50 text-red-300 px-4 py-3 rounded-xl text-sm backdrop-blur-sm">
                   {error}
                 </div>
               )}
 
               <div className="space-y-5">
-
                 <div>
-                  <label className="block text-sm text-white/90 mb-2">
+                  <label className="block text-sm font-medium text-white/90 mb-2">
                     Email address
                   </label>
                   <input
@@ -76,13 +77,13 @@ const Login = () => {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    className="w-full px-4 py-3 bg-black/60 border border-yellow-500/40 placeholder-yellow-500/50 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-all"
+                    placeholder="you@example.com"
+                    className="input-modern w-full rounded-xl"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm text-white/90 mb-2">
+                  <label className="block text-sm font-medium text-white/90 mb-2">
                     Password
                   </label>
                   <input
@@ -91,25 +92,29 @@ const Login = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full px-4 py-3 bg-black/60 border border-yellow-500/40 placeholder-yellow-500/50 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-all"
+                    className="input-modern w-full rounded-xl"
                   />
                 </div>
               </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3 bg-yellow-500 text-black font-bold rounded-lg hover:bg-yellow-400 hover:shadow-[0_0_20px_rgba(255,215,0,0.45)] transition-all disabled:opacity-50"
-              >
-                {loading ? "Signing in..." : "Sign in"}
-              </button>
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-primary w-full py-3.5 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                >
+                  {loading ? "Signing in..." : "Sign in"}
+                </button>
+              </div>
 
-              <p className="text-center text-white/60 text-sm">
-                Don’t have an account?{" "}
-                <Link to="/register" className="text-yellow-400 hover:text-yellow-300 font-semibold">
-                  Register
-                </Link>
-              </p>
+              <div className="text-center pt-2">
+                <p className="text-white/60 text-sm">
+                  New to TaskFlow?{" "}
+                  <Link to="/register" className="text-gradient font-semibold hover:opacity-80 transition-opacity">
+                    Start organizing today
+                  </Link>
+                </p>
+              </div>
             </form>
           </div>
         </div>

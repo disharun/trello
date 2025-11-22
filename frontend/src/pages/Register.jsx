@@ -26,7 +26,6 @@ const Register = () => {
       setShowSuccessLoader(true);
       toast.success("Registration successful!", "You can now sign in to your account");
       
-     
       setTimeout(() => {
         setShowSuccessLoader(false);
         navigate("/login");
@@ -42,105 +41,99 @@ const Register = () => {
   return (
     <>
       {showSuccessLoader && <Loader message="Creating your account..." />}
-      <div className="min-h-screen flex items-center justify-center px-4 relative bg-black overflow-hidden">
-   
-      <div className="absolute inset-0  from-yellow-600/10 via-black to-yellow-800/10" />
+      <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-96 h-96 bg-pink-500/20 rounded-full blur-3xl animate-float"></div>
+          <div className="w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '1.5s' }}></div>
+        </div>
 
-  
-      <div className="relative z-10 w-full max-w-lg">
-        <div className="bg-black/80 p-10 sm:p-12 rounded-2xl border border-yellow-500/30 backdrop-blur-xl shadow-[0_0_75px_rgba(255,215,0,0.55)]
- space-y-8">
+        <div className="relative z-10 w-full max-w-md">
+          <div className="glass-effect-strong rounded-3xl p-10 shadow-2xl">
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-br from-pink-500 via-purple-500 to-blue-500 mb-6 shadow-lg">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                </svg>
+              </div>
+              <h2 className="text-4xl font-bold text-gradient mb-2">
+                Start Organizing
+              </h2>
+              <p className="text-white/60 text-sm">Create boards, manage tasks, and collaborate seamlessly</p>
+            </div>
 
-          
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-extrabold text-white drop-shadow-[0_0_8px_rgba(255,215,0,0.3)] mb-3 leading-tight">
-              Get Started
-            </h2>
-            <p className="text-white/60 text-sm leading-relaxed">
-              Create your account to start organizing
-            </p>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {error && (
+                <div className="bg-red-500/10 border border-red-500/50 text-red-300 px-4 py-3 rounded-xl text-sm backdrop-blur-sm">
+                  {error}
+                </div>
+              )}
+
+              <div className="space-y-5">
+                <div>
+                  <label className="block text-sm font-medium text-white/90 mb-2">
+                    Full name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="John Doe"
+                    className="input-modern w-full rounded-xl"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-white/90 mb-2">
+                    Email address
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="input-modern w-full rounded-xl"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-white/90 mb-2">
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Create a strong password"
+                    className="input-modern w-full rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-primary w-full py-3.5 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed text-base"
+                >
+                  {loading ? "Creating..." : "Create Account"}
+                </button>
+              </div>
+
+              <div className="text-center pt-2">
+                <p className="text-white/60 text-sm">
+                  Already have an account?{" "}
+                  <Link to="/login" className="text-gradient font-semibold hover:opacity-80 transition-opacity">
+                    Sign in to your workspace
+                  </Link>
+                </p>
+              </div>
+            </form>
           </div>
-
-   
-          <form onSubmit={handleSubmit} className="space-y-6">
-
-            {error && (
-              <div className="bg-red-900/40 border border-red-500 text-white px-4 py-3 rounded-lg text-sm shadow-[0_0_12px_rgba(239,68,68,0.35)] leading-relaxed">
-                {error}
-              </div>
-            )}
-
-            <div className="space-y-5">
-
-              <div>
-                <label className="block text-sm font-medium text-white/80 mb-2.5 leading-normal">
-                  Full name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your name"
-                  className="w-full px-4 py-3.5 bg-black/60 text-white border border-yellow-500/40 rounded-xl placeholder-yellow-500/50 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all text-base leading-normal"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-white/80 mb-2.5 leading-normal">
-                  Email address
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  className="w-full px-4 py-3.5 bg-black/60 text-white border border-yellow-500/40 rounded-xl placeholder-yellow-500/50 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all text-base leading-normal"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-white/80 mb-2.5 leading-normal">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  className="w-full px-4 py-3.5 bg-black/60 text-white border border-yellow-500/40 rounded-xl placeholder-yellow-500/50 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all text-base leading-normal"
-                />
-              </div>
-            </div>
-
-         
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3.5 px-6 bg-yellow-500 text-black font-bold rounded-xl border border-yellow-600 hover:bg-yellow-400 hover:shadow-[0_0_20px_rgba(255,215,0,0.45)] transition-all disabled:opacity-50 text-base leading-normal"
-              >
-                {loading ? "Creating..." : "Create Account"}
-              </button>
-            </div>
-
-            {/* Login Link */}
-            <p className="text-center text-white/60 text-sm pt-4 leading-relaxed">
-              Already have an account?{" "}
-              <Link
-                to="/login"
-                className="text-yellow-400 hover:text-yellow-300 font-semibold"
-              >
-                Sign in
-              </Link>
-            </p>
-
-          </form>
         </div>
       </div>
-    </div>
     </>
   );
 };
